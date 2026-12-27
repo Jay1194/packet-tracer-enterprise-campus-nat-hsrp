@@ -1,1 +1,8 @@
-Text 
+- `lab-design-and-audit.md` — IP subnets, loopbacks, VLAN/trunk assignments, and pre-cutover audit notes for Sites A, B, and E.
+- `troubleshooting-runbook.md` — Quick NOC triage steps for EtherChannel, HSRP failover, routing, NAT/PAT, and ACL issues.
+- `screenshots/01-topology-overview.png` — Full Packet Tracer topology showing Sites A, B, and E, core/distribution/access gear, Server, and WLC.
+- `screenshots/02-etherchannel-trunk-verify.png` — CLI proof of LACP Port-channel status and allowed 802.1Q trunk VLANs.
+- `screenshots/03-hsrp-failover-brief.png` — `show standby brief` output verifying active/standby gateways and failover behavior.
+- `screenshots/04-routing-loopbacks-ping.png` — Routing table output and reachability pings to device loopbacks.
+- `screenshots/05-nat-translations-stats.png` — Active NAT/PAT translations and overload statistics on the edge.
+- `screenshots/06-acl-hit-counters.png` — Access-list match counters confirming permit/deny policy enforcement.
