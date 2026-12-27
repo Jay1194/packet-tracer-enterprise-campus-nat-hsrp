@@ -1,36 +1,46 @@
-# Multi-Site Enterprise Campus Lab (Cisco Packet Tracer)
+# Multi-Site Enterprise Campus Network Lab (Cisco Packet Tracer)
 
-A multi-site enterprise networking lab built in Cisco Packet Tracer covering **Sites A, B, and E (HQ/Data Center & Edge)** with VLAN segmentation, LACP EtherChannel trunks, SVI inter-VLAN routing, HSRP gateway redundancy, NAT/PAT overload, and ACL filtering. Built as a NOC portfolio artifact with reproducible configs, design audit notes, and CLI verification evidence.
+A multi-site enterprise campus networking lab built in Cisco Packet Tracer covering **Sites A, B, and E (HQ/Data Center & Edge)**. Demonstrates **VLAN segmentation, 802.1Q trunking, LACP EtherChannel, SVI inter-VLAN routing, HSRP gateway redundancy, OSPF, NAT/PAT overload, extended ACL filtering, NOC triage, and pre-cutover design auditing**.
+
+**Core Skills:** VLANs · 802.1Q Trunks · LACP EtherChannel · SVI Routing · HSRP · OSPF · NAT/PAT Overload · Extended ACLs · Fault Isolation · Incident Triage · Design Audit
 
 ## Loom Walkthrough
 
 <!-- LOOM VIDEO PLACEHOLDER: Replace YOUR_LOOM_VIDEO_ID with your published Loom share ID -->
 [![Lab Walkthrough on Loom](https://cdn.loom.com/sessions/thumbnails/YOUR_LOOM_VIDEO_ID-with-play.gif)](https://www.loom.com/share/YOUR_LOOM_VIDEO_ID)
 
-- **Watch on Loom:** [3-Minute NOC Lab Walkthrough](https://www.loom.com/share/YOUR_LOOM_VIDEO_ID)
-- **What to cover (keep it ~2–4 min):**
-  1. Quick tour of Sites A, B, and E in Packet Tracer (`Edge-R`, `CSW-1/2`, `DSW-A/B`, `ASW-A/B`, Server `172.16.51.4`, WLC `172.16.53.4`).
-  2. Live `show` outputs: `show etherchannel summary`, `show standby brief` (plus an HSRP failover test), `show ip nat translations`, and `show access-lists`.
-  3. One-sentence mention of your pre-cutover audit notes (Site B HSRP/VLAN mapping and ACL order).
+- **Watch on Loom:** [3-Minute NOC Lab Walkthrough](https://www.loom.com/share/YOUR_LOOM_VIDEO_ID) — Topology tour, live `show` verification, HSRP failover check, and audit findings.
 
-## Repository Contents
+## Packet Tracer Lab File
 
-- `enterprise-campus-lab.pkt` — Packet Tracer lab topology
-- `lab-design-and-audit.md` — Subnetting, loopbacks, SVI/trunk assignments, and design audit notes
-- `troubleshooting-runbook.md` — NOC triage steps for L2/L3, HSRP, NAT, and ACL incidents
-- `screenshots/` — Topology and CLI verification captures referenced below
+`enterprise-campus-lab.pkt` is hosted externally to keep the repository lightweight.
 
-## Architecture & Topology
+- **Download Lab (`enterprise-campus-lab.pkt`):** *(Replace with your Google Drive, OneDrive, or GitHub Release link)*
 
-<!-- SCREENSHOT PLACEHOLDER: screenshots/01-topology-overview.png
-     Show Sites A, B, and E, Edge-R, CSW-1/2, DSW-A/B, ASW-A/B, Server (172.16.51.4), and WLC (172.16.53.4). -->
+## Repository Documentation & Artifacts
+
+- `README.md` — Project overview, architecture summary, verification snippets, and embedded proof.
+- `lab-design-and-audit.md` — IP subnets, loopbacks, VLAN/trunk mappings, and pre-cutover audit findings for Sites A, B, and E.
+- `troubleshooting-runbook.md` — NOC triage procedures for L2/L3 links, HSRP failover, routing, NAT/PAT, and ACL drops.
+- `screenshots/01-topology-overview.png` — Full Packet Tracer topology across Sites A, B, and E (`Edge-R`, `CSW-1/2`, `DSW-A/B`, `ASW-A/B`, Server, WLC).
+- `screenshots/02-etherchannel-trunk-verify.png` — CLI verification of LACP Port-channel status and allowed 802.1Q trunk VLANs.
+- `screenshots/03-hsrp-failover-brief.png` — `show standby brief` output confirming active/standby gateways and failover.
+- `screenshots/04-routing-loopbacks-ping.png` — Routing table entries and loopback reachability tests.
+- `screenshots/05-nat-translations-stats.png` — Active NAT/PAT translations and overload statistics on `Edge-R`.
+- `screenshots/06-acl-hit-counters.png` — Access-list match counters validating permit/deny enforcement.
+
+## Architecture & Addressing Summary
+
+<!-- SCREENSHOT PLACEHOLDER: screenshots/01-topology-overview.png -->
 ![Topology Overview](screenshots/01-topology-overview.png)
 
-- **Site A (`172.16.10.0/23` supernet):** Distribution (`DSW-A-1`, `DSW-A-2`), Access (`ASW-A-1`, `ASW-A-2`), VLANs 10, 11, 20, 21, 30, 40, 50, 99.
-- **Site B (`172.16.20.0/23` supernet):** Distribution (`DSW-B-1`, `DSW-B-2`), Access (`ASW-B-1`, `ASW-B-2`), VLANs 10, 11, 20, 21, 30, 40, 50, 99.
-- **Site E HQ/DC (`172.16.50.0/23` supernet + `203.0.113.0/29` public block):** `Edge-R`, `CSW-1`, `CSW-2`, Server (`172.16.51.4`), WLC (`172.16.53.4`), Loopbacks (`172.16.0.80`–`172.16.0.90`).
+| Scope | Devices / Key Hosts | Addressing / VLANs |
+| :--- | :--- | :--- |
+| **Site A (Campus)** | `DSW-A-1`, `DSW-A-2`, `ASW-A-1`, `ASW-A-2` | `172.16.10.0/23` supernet · VLANs 10, 11, 20, 21, 30, 40, 50, 99 |
+| **Site B (Campus)** | `DSW-B-1`, `DSW-B-2`, `ASW-B-1`, `ASW-B-2` | `172.16.20.0/23` supernet · VLANs 10, 11, 20, 21, 30, 40, 50, 99 |
+| **Site E (HQ / DC / Edge)** | `Edge-R`, `CSW-1`, `CSW-2`, Server (`172.16.51.4`), WLC (`172.16.53.4`) | `172.16.50.0/23` + `203.0.113.0/29` public · Loopbacks `172.16.0.80`–`172.16.0.90` |
 
-## Configuration Snippets & Verification
+## Configuration & CLI Verification
 
 ### 1. VLANs, Loopbacks & Point-to-Point Links
 
@@ -55,7 +65,7 @@ interface GigabitEthernet1/0/2
 end
 ```
 
-### 2. EtherChannel & 802.1Q Trunking
+### 2. LACP EtherChannel & 802.1Q Trunking
 
 ```cisco
 configure terminal
@@ -68,8 +78,7 @@ interface range GigabitEthernet1/0/23 - 24
 end
 ```
 
-<!-- SCREENSHOT PLACEHOLDER: screenshots/02-etherchannel-trunk-verify.png
-     Show `show etherchannel summary` and `show interfaces trunk` with Port-channel 1 up/in-use. -->
+<!-- SCREENSHOT PLACEHOLDER: screenshots/02-etherchannel-trunk-verify.png -->
 ![EtherChannel and Trunk Verification](screenshots/02-etherchannel-trunk-verify.png)
 
 ```cisco
@@ -77,7 +86,7 @@ show etherchannel summary
 show interfaces trunk
 ```
 
-### 3. SVI & HSRP Gateway Redundancy
+### 3. SVI Routing & HSRP Redundancy
 
 ```cisco
 configure terminal
@@ -93,8 +102,7 @@ interface Vlan10
 end
 ```
 
-<!-- SCREENSHOT PLACEHOLDER: screenshots/03-hsrp-failover-brief.png
-     Show `show standby brief` before and after failover testing. -->
+<!-- SCREENSHOT PLACEHOLDER: screenshots/03-hsrp-failover-brief.png -->
 ![HSRP Verification](screenshots/03-hsrp-failover-brief.png)
 
 ```cisco
@@ -102,7 +110,7 @@ show standby brief
 show standby Vlan10
 ```
 
-### 4. Routing & Reachability
+### 4. Routing & Loopback Reachability
 
 ```cisco
 configure terminal
@@ -113,8 +121,7 @@ router ospf 1
 end
 ```
 
-<!-- SCREENSHOT PLACEHOLDER: screenshots/04-routing-loopbacks-ping.png
-     Show routing table entries and successful pings to loopbacks (172.16.0.80–172.16.0.90). -->
+<!-- SCREENSHOT PLACEHOLDER: screenshots/04-routing-loopbacks-ping.png -->
 ![Routing and Loopback Reachability](screenshots/04-routing-loopbacks-ping.png)
 
 ```cisco
@@ -123,7 +130,7 @@ show ip route
 ping 172.16.0.89 source Loopback0
 ```
 
-### 5. Edge NAT / PAT Overload (`Edge-R`)
+### 5. NAT / PAT Overload (`Edge-R`)
 
 ```cisco
 configure terminal
@@ -145,8 +152,7 @@ ip nat inside source list NAT_POOL_ACL pool EDGE_PUBLIC overload
 end
 ```
 
-<!-- SCREENSHOT PLACEHOLDER: screenshots/05-nat-translations-stats.png
-     Show `show ip nat translations` and `show ip nat statistics`. -->
+<!-- SCREENSHOT PLACEHOLDER: screenshots/05-nat-translations-stats.png -->
 ![NAT Translations and Statistics](screenshots/05-nat-translations-stats.png)
 
 ```cisco
@@ -154,7 +160,7 @@ show ip nat translations
 show ip nat statistics
 ```
 
-### 6. ACL Filtering (Adjust to Exact IOS Syntax Applied)
+### 6. Extended ACL Filtering
 
 ```cisco
 configure terminal
@@ -172,16 +178,15 @@ interface GigabitEthernet1/0/24
 end
 ```
 
-<!-- SCREENSHOT PLACEHOLDER: screenshots/06-acl-hit-counters.png
-     Show `show access-lists` with non-zero match counters where applicable. -->
+<!-- SCREENSHOT PLACEHOLDER: screenshots/06-acl-hit-counters.png -->
 ![ACL Hit Counters](screenshots/06-acl-hit-counters.png)
 
 ```cisco
 show access-lists EDGE_FILTER
 ```
 
-## Known Audit Notes & Design Discrepancies
+## Pre-Cutover Audit Notes
 
-- Site B HSRP vs. VLAN mapping: Source HSRP sheets list multiple groups/VIPs (`172.16.21.1`–`172.16.21.8`) under VLAN 10 alongside separate VLAN 11–99 subnets; reconcile group-to-VLAN assignments before production cutover.
-- ACL statement ordering: Confirm broad `permit` entries do not shadow narrower `deny` statements in the final applied policy.
-- Site naming consistency: Align references to Site C VLANs (`100`, `200`, `250`) with the Site A / Site B / Site E topology sheets.
+- **Site B HSRP vs. VLAN mapping:** Multiple HSRP groups/VIPs (`172.16.21.1`–`172.16.21.8`) appear under VLAN 10 alongside separate VLAN 11–99 subnets; reconcile group-to-VLAN bindings prior to cutover.
+- **ACL statement ordering:** Verify broad `permit` entries do not shadow narrower `deny` statements in the applied policy.
+- **Naming consistency:** Reconcile references to Site C VLANs (`100`, `200`, `250`) with the Site A, B, and E topology sheets.
